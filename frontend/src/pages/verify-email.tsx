@@ -25,6 +25,7 @@ function VerifyEmail() {
                 }
                 await verifyEmail(token)
                 setStatus("success")
+                toast.success("Email verified successfully.")
             }
             catch(error){
                 // isAxiosError checks "did this come from axios?" and then TypeScript lets you read error.response

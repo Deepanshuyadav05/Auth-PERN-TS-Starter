@@ -44,7 +44,7 @@ function ForgotPassword() {
     return (
         <div>
             <h1>Forgot password</h1>
-            <form onSubmit={handleSubmit(onSubmitHandler)}>
+            <form onSubmit={handleSubmit(onSubmitHandler)} noValidate>
                 <div>
                     <label htmlFor="email">Email</label>
                     <input

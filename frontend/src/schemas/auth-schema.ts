@@ -28,3 +28,9 @@ export const forgotPasswordSchema = z.object({
 })
 
 export type ForgotPasswordFormValues = z.infer<typeof forgotPasswordSchema>
+
+
+export const resetPasswordSchema = z.object({
+    password: passwordSchema,
+})
+export type ResetPasswordFormValues = z.infer<typeof resetPasswordSchema>
