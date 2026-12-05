@@ -21,3 +21,10 @@ export const signupSchema = z.object({
 })
 
 export type SignupFormValues = z.infer<typeof signupSchema>;
+
+
+export const forgotPasswordSchema = z.object({
+    email: emailSchema,   // reuse the single-field rule inside the form shape
+})
+
+export type ForgotPasswordFormValues = z.infer<typeof forgotPasswordSchema>
