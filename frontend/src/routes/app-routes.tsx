@@ -6,19 +6,31 @@ import VerifyEmail from "../pages/verify-email.tsx";
 import ResetPassword from "../pages/reset-password.tsx";
 import ForgotPassword from "../pages/forgot-password.tsx";
 import RootLayout from "../components/root-layout.tsx";
+import ProtectedRoute from "./protected-routes.tsx";
+import GuestRoute from "./guest-routes.tsx";
 
 const router = createBrowserRouter(
     createRoutesFromElements(
         <Route element={<RootLayout/>}>
+
+            {/*Protected routes*/}
+            <Route element={<ProtectedRoute />}>
+                <Route path="/dashboard" element={<Dashboard/>}  />
+            </Route>
+
+            {/*Guest routes*/}
+            <Route element={<GuestRoute />}>
+                <Route path="/login" element={<Login/>}  />
+                <Route path="/signup" element={<Signup/>}  />
+                <Route path="/forgot-password" element={<ForgotPassword/>}  />
+            </Route>
+
+            {/*Open routes*/}
             <Route path="/" element={<Navigate to="/dashboard" replace />} />
-            <Route path="/login" element={<Login/>}  />
-            <Route path="/signup" element={<Signup/>}  />
-            <Route path="/dashboard" element={<Dashboard/>}  />
             <Route path="/verify-email" element={<VerifyEmail/>}  />
             <Route path="/reset-password" element={<ResetPassword/>}  />
-            <Route path="/forgot-password" element={<ForgotPassword/>}  />
-
             <Route path="*" element={<div>404 – Page not found</div>} />
+
         </Route>
     )
 )
